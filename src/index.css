@@ -1,0 +1,352 @@
+:root {
+  --primary-color: #006752;
+  --secondary-color: #FDE952;
+  --accent-blue: #003b6e;
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  --font-header: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #fff;
+  color: var(--text-dark);
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 5%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* --- Top Bar --- */
+.top-bar {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 8px 0;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.top-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contact-info, .social-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Header --- */
+.header-main {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 12px 0;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  border: 4px solid var(--accent-blue); /* Thicker like in original ss */
+  padding: 6px 15px;
+  background: #fff;
+}
+
+.logo img {
+  height: 55px;
+  display: block;
+}
+
+.menu ul {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  list-style: none;
+}
+
+.menu ul li a {
+  font-family: 'Montserrat', sans-serif; /* Montserrat for menu stays as it looks closer */
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #333;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.menu ul li a:hover {
+  color: var(--primary-color);
+}
+
+/* --- Hero --- */
+.hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.15); /* Light overlay like in ss */
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+  padding-left: 100px; /* As per subagent extract */
+}
+
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 48px; /* Standard large header size, adjusted from 40 for impact */
+  font-weight: 800; /* Original is very bold */
+  max-width: 900px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.hero-span-yellow {
+  color: var(--secondary-color);
+}
+
+.btn-yellow {
+  display: inline-block;
+  background-color: var(--secondary-color);
+  color: #000;
+  padding: 15px 30px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 5px;
+  margin-top: 25px;
+  transition: var(--transition);
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-yellow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* --- Quote Bar --- */
+.quote-bar {
+  background-color: var(--secondary-color);
+  padding: 30px 0;
+}
+
+.quote-bar-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.quote-bar h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.btn-blue {
+  background-color: var(--accent-blue);
+  color: #fff;
+  padding: 12px 35px;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.btn-blue:hover {
+  filter: brightness(1.2);
+}
+
+/* --- Rest of Sections --- */
+.about-section {
+  padding: 120px 0;
+  background-color: #ffffff;
+  position: relative;
+  background-size: 400px; /* Smaller, precise building image size */
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Layer to fade the background building image */
+.about-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.88); /* Higher opacity to make the building image very subtle/faded */
+  z-index: 1;
+}
+
+.about-section .container {
+  position: relative;
+  z-index: 10;
+}
+
+.asset-cloud-bird {
+  position: absolute;
+  top: 100px;
+  right: 5%;
+  width: 220px;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.asset-dots {
+  position: absolute;
+  bottom: 15%;
+  left: 35.5%; /* Perfectly aligned with Vision card */
+  width: 110px;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.asset-bird {
+  position: absolute;
+  top: 180px;
+  right: 25%;
+  width: 50px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatCloud {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-25px, 15px); }
+}
+
+.about-header {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.about-header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 5.5px; /* Thicker for accurate match */
+  background-color: #b0d235; /* More vibrant neon green from original site */
+}
+
+.about-header span {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #287674; /* Ocean teal from live site */
+  text-transform: uppercase;
+  padding-left: 20px; /* More padding to clear the thicker bar */
+  letter-spacing: 1.2px;
+}
+
+.about-section h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 30px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  max-width: 500px; /* Force better wrapping like original */
+}
+
+.about-content p {
+  color: #666;
+  font-size: 15px;
+  line-height: 26px;
+  max-width: 95%;
+  font-family: 'Poppins', sans-serif;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1.3fr 1fr 1fr; /* Adjusted proportions for cards */
+  }
+}
+
+.vm-card {
+  background: #fff;
+  padding: 50px 40px;
+  border-radius: 4px;
+  box-shadow: -20px 20px 50px rgba(0, 0, 0, 0.04); /* Softer, lighter shadow for premium look */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.vm-card h3 {
+  color: #386584; /* Accurate bluish shade from live site */
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.vm-card p {
+  color: #666;
+  font-size: 15px;
+  line-height: 26px;
+}
+
+/* Services */
+.services-section { padding: 80px 0; }
+.section-title h2 { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 800; }
